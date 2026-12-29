@@ -93,7 +93,8 @@ main{position:relative}
 
 <!-- ===== MENU ===== -->
 <style>
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;padding:0 8px;background:var(--panel);font-size:14px;white-space:nowrap;transition:background-color 1.2s}
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:5;font-size:14px;white-space:nowrap;filter:drop-shadow(0 3px 0 rgba(43,36,32,.28))}
+.nav>div{display:flex;align-items:center;padding:0 8px;background:var(--panel);transition:background-color 1.2s}
 .nav a,.nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--soft)}
 .nav a:hover,.nav button:hover{color:var(--ink)}
 .nav :focus-visible{outline-offset:-6px}
@@ -102,16 +103,16 @@ main{position:relative}
 .lang button{padding:0 9px}
 .lang button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media (max-width:620px){
-  .nav{top:12px;font-size:13px;padding:0 4px} .nav a{padding:0 9px} .nav .wide{display:none}
+  .nav{top:12px;font-size:13px} .nav>div{padding:0 4px} .nav a{padding:0 9px} .nav .wide{display:none}
   .lang{margin-left:2px;padding-left:2px} .lang button{padding:0 7px}
 }
 </style>
-<nav class="nav px" aria-label="Menu">
+<nav class="nav" aria-label="Menu"><div class="px">
   <a href="#pricing"><i lang="en">Prices</i><i lang="fr">Prix</i><i lang="es">Precios</i></a>
   <a href="#work"><i lang="en">Work</i><i lang="fr">Réalisations</i><i lang="es">Proyectos</i></a>
   <a class="wide" href="#faq"><i lang="en">Questions</i><i lang="fr">Questions</i><i lang="es">Preguntas</i></a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="es" lang="es">ES</button></div>
-</nav>
+</div></nav>
 
 <main>
 <!-- ===== TOP: the headline sits in the sky ===== -->
@@ -630,7 +631,9 @@ let house = null, clouds = [], stars = [], flock = null, nextFlock = 6, canoe = 
 let windowCats = [0, 0, 0, 0], catTimer = 0;
 let rafId = 0, last = 0, acc = 0, t = 0, paused = false;
 
+const wet = new Set();                           // lake squares with nothing in front of them
 function tile(g, c, r, color, ch, chColor) {
+  if (g === sctx) wet.delete(c + ',' + r);
   const x = ox + c * CELL + (CELL - TILE) / 2, y = r * CELL + (CELL - TILE) / 2;
   g.fillStyle = color;
   if (g.roundRect) { g.beginPath(); g.roundRect(x, y, TILE, TILE, 2); g.fill(); }
@@ -709,7 +712,7 @@ function buildStatic() {
       for (let k = 0; k < h; k++) tile(g, c, nearTop - 1 - k, k === h - 1 ? pal.pine : pal.pineDk, k === h - 1 ? '^' : '', charColor(pal.pine, night));
     }
     // lake
-    for (let r = horizon; r < shoreTop; r++) tile(g, c, r, pal.water, (c + r) % 3 === 0 ? '~' : '', charColor(pal.water, night));
+    for (let r = horizon; r < shoreTop; r++) tile(g, c, r, pal.water, (c + r) % 3 === 0 ? '~' : '', charColor(pal.water, night)), wet.add(c + ',' + r);
     // shore and ground
     for (let r = shoreTop; r < rows - 1; r++) tile(g, c, r, pal.grass, hash(c, r + 7) > 0.9 ? ',' : '', charColor(pal.grass, night));
     tile(g, c, rows - 1, pal.stone, '=', charColor(pal.stone, night));
@@ -838,6 +841,7 @@ function render(steady) {
 
   // shimmer on the lake
   for (let r = horizon; r < shoreTop; r++) for (let c = 0; c < cols; c++) {
+    if (!wet.has(c + ',' + r)) continue;
     const v = noise1(c * 0.35 + t * 0.6 * (r % 2 ? 1 : -1), r * 13);
     if (v > (steady ? 0.8 : 0.74)) tile(ctx, c, r, pal.waterHi, '~', charColor(pal.water, night));
   }
