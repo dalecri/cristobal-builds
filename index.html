@@ -81,15 +81,12 @@
   }
 
   /* project hover preview: a small browser window borrowed from the portfolio showcase.
-     On wide hover-capable screens the whole below-fold column shifts left so the
-     list + preview lane (720 + 30 gap + 306 preview) center as one group,
-     instead of the preview hugging the right edge of the screen. */
-  @media (min-width:1181px) and (hover:hover){
-    .below section,.below footer{margin-left:max(0px,calc((100vw - 1156px)/2));margin-right:auto}
-  }
+     The text column stays centred like every other section; the preview floats
+     over the right-hand descriptions/categories, clear of the titles on the
+     left so they stay visible and hoverable. */
   body:has(.project-preview.show) .live{opacity:0;transform:translateY(8px);pointer-events:none}
   #projects{position:relative}
-  .project-preview{position:absolute;left:calc(100% + 30px);top:0;width:306px;z-index:6;pointer-events:none;
+  .project-preview{position:absolute;left:calc(100% - 252px);top:0;width:306px;z-index:6;pointer-events:none;
     opacity:0;transform:translate(12px,8px) rotate(1.2deg) scale(.97);transform-origin:left center;
     transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1.25)}
   .project-preview.show{opacity:1;transform:translate(0,0) rotate(.6deg) scale(1)}
