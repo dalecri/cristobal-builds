@@ -80,9 +80,16 @@
     .rows .d{grid-column:1 / -1;grid-row:2}
   }
 
-  /* project hover preview: a small browser window borrowed from the portfolio showcase */
+  /* project hover preview: a small browser window borrowed from the portfolio showcase.
+     On wide hover-capable screens the whole below-fold column shifts left so the
+     list + preview lane (720 + 30 gap + 306 preview) center as one group,
+     instead of the preview hugging the right edge of the screen. */
+  @media (min-width:1181px) and (hover:hover){
+    .below section,.below footer{margin-left:max(0px,calc((100vw - 1156px)/2));margin-right:auto}
+  }
+  body:has(.project-preview.show) .live{opacity:0;transform:translateY(8px);pointer-events:none}
   #projects{position:relative}
-  .project-preview{position:absolute;left:calc(100% + 34px);top:0;width:322px;z-index:6;pointer-events:none;
+  .project-preview{position:absolute;left:calc(100% + 30px);top:0;width:306px;z-index:6;pointer-events:none;
     opacity:0;transform:translate(12px,8px) rotate(1.2deg) scale(.97);transform-origin:left center;
     transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1.25)}
   .project-preview.show{opacity:1;transform:translate(0,0) rotate(.6deg) scale(1)}
@@ -130,8 +137,7 @@
   .pv-post:nth-child(2)::before{background:linear-gradient(145deg,#b9a9d9,#7fb8d9)}
   .pv-grid{background:#f3ecdf;display:grid;grid-template-columns:repeat(4,1fr);gap:13px;align-content:center;padding:28px}
   .pv-tile{aspect-ratio:1;border-radius:13px;background:var(--c);display:grid;place-items:center;color:rgba(43,36,32,.72);font:800 18px system-ui,sans-serif;box-shadow:0 8px 18px rgba(80,55,35,.14)}
-  @media (max-width:1380px){.project-preview{left:auto;right:0;width:292px}}
-  @media (hover:none),(max-width:700px){.project-preview{display:none}}
+  @media (hover:none),(max-width:1180px){.project-preview{display:none}}
   @media (prefers-reduced-motion:reduce){.project-preview{transition:none}}
   .below .note{color:var(--faint);font-size:13px;margin-top:14px}
   .sublabel{font:600 13px/1 var(--mono);color:var(--muted);margin:34px 0 10px;letter-spacing:.02em;scroll-margin-top:96px}
