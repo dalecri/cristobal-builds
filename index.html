@@ -233,7 +233,7 @@ details>p{max-width:66ch;color:var(--soft);margin-bottom:22px}
           <strong><i lang="en">$650 CAD/mo</i><i lang="fr">650 $ CAD/mois</i><i lang="es">$650 CAD/mes</i></strong>
         </a></li>
       </ul>
-      <p><i lang="en">Extras: both languages on Core, +$100 CAD/mo. A content shoot at your place in Ottawa, the Gatineau region or the Laurentians, +$200 CAD.</i><i lang="fr">Extras : les deux langues avec Essentiel, +100 $ CAD/mois. Une séance photo et vidéo chez vous à Ottawa, dans la région de Gatineau ou dans les Laurentides, +200 $ CAD.</i><i lang="es">Extras: ambos idiomas en Básico, +$100 CAD/mes. Una sesión de fotos y video en su local en Ottawa, la región de Gatineau o los Laurentides, +$200 CAD.</i></p>
+      <p><i lang="en">Extras: both languages on Core, +$100 CAD/mo. A content shoot at your place in Ottawa or the Gatineau region, +$200 CAD.</i><i lang="fr">Extras : les deux langues avec Essentiel, +100 $ CAD/mois. Une séance photo et vidéo chez vous à Ottawa ou dans la région de Gatineau, +200 $ CAD.</i><i lang="es">Extras: ambos idiomas en Básico, +$100 CAD/mes. Una sesión de fotos y video en su local en Ottawa o la región de Gatineau, +$200 CAD.</i></p>
       <p class="see"><i lang="en">Examples:</i><i lang="fr">Exemples :</i><i lang="es">Ejemplos:</i> <a href="https://www.instagram.com/twostorytails/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.tiktok.com/@twostorytails" target="_blank" rel="noopener">TikTok</a></p>
     </details>
 
@@ -359,10 +359,8 @@ details>p{max-width:66ch;color:var(--soft);margin-bottom:22px}
       <ul class="more">
       <li><a href="https://heycristobal.com/landing-templates/marisol-ayala-weaver/" target="_blank" rel="noopener"><b>Marisol Ayala</b><i lang="en">Weaver’s landing page</i><i lang="fr">Page d’une tisserande</i><i lang="es">Página de una tejedora</i></a></li>
       <li><a href="https://heycristobal.com/landing-templates/mark-blog/" target="_blank" rel="noopener"><b>Mark my words</b><i lang="en">Essay blog</i><i lang="fr">Blogue d’essais</i><i lang="es">Blog de ensayos</i></a></li>
-      <li><a href="https://heycristobal.com/vault/bookshelf-widget/" target="_blank" rel="noopener"><b>Bookshelf</b><i lang="en">Interactive shelf</i><i lang="fr">Étagère interactive</i><i lang="es">Estante interactivo</i></a></li>
       <li><a href="https://heycristobal.com/machine-states/" target="_blank" rel="noopener"><b>Machine States</b><i lang="en">Animated components</i><i lang="fr">Composants animés</i><i lang="es">Componentes animados</i></a></li>
       <li><a href="https://heycristobal.com/landing-templates/meadow-minuit/" target="_blank" rel="noopener"><b>Meadow Minuit</b><i lang="en">3D night meadow</i><i lang="fr">Prairie nocturne en 3D</i><i lang="es">Pradera nocturna en 3D</i></a></li>
-      <li><a href="https://heycristobal.com/vault/" target="_blank" rel="noopener"><b><i lang="en">Everything else</i><i lang="fr">Tout le reste</i><i lang="es">Todo lo demás</i></b><i lang="en">30+ web apps</i><i lang="fr">Plus de 30 applications web</i><i lang="es">Más de 30 apps web</i></a></li>
       </ul>
     </details>
   </div>
@@ -416,7 +414,7 @@ details>p{max-width:66ch;color:var(--soft);margin-bottom:22px}
 </section>
 </main>
 
-<!-- ===== WEATHER CARD: real weather in the Laurentides, and the button that speeds up the day ===== -->
+<!-- ===== WEATHER CARD: real weather for the language's city, and the button that speeds up the day ===== -->
 <style>
 .live{position:fixed;right:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,28px);z-index:1;display:flex;align-items:center;gap:6px;padding:8px 6px 8px 16px;max-width:calc(100vw - 24px);background:var(--panel);font-size:13px;line-height:1.55;transition:opacity .4s,transform .4s,background-color 1.2s,visibility .4s}
 .live.away{opacity:0;transform:translateY(8px);visibility:hidden}
@@ -459,7 +457,7 @@ details>p{max-width:66ch;color:var(--soft);margin-bottom:22px}
 const CLOUD_SPEED = 1;        // 2 = twice as fast, 0.5 = half
 const GEESE_EVERY = 18;       // seconds of empty sky between two flocks
 const LAPSE_SPEED = 24;       // time-lapse: minutes of the day per second
-const LAT = 46.5, LON = -74.5; // where the weather comes from (the Laurentides in general, not one town)
+// the weather card follows the language: Ottawa (en), Montréal (fr), Ciudad de México (es); coords live in WORDS below
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -467,7 +465,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 /* ===== Words used by the weather card and the terminal, in three languages ===== */
 const WORDS = {
   en: {
-    clock: 'en-US', place: 'in the Laurentides', quiet: 'A quiet moment', lapse: 'A whole day', lapseButton: 'Time-lapse',
+    clock: 'en-US', place: 'in Ottawa', lat: 45.42, lon: -75.70, tz: 'America/Toronto', quiet: 'A quiet moment', lapse: 'A whole day', lapseButton: 'Time-lapse',
     compass: ['N','NE','E','SE','S','SW','W','NW'],
     wind: ['Still air', 'Slight breeze', 'Breezy', 'Windy'],
     sky: { clear: 'Clear skies', few: 'A few clouds', grey: 'Grey skies', fog: 'Fog on the lake', drizzle: 'Drizzle', rain: 'Rain', snow: 'Snow falling', showers: 'Passing showers', squalls: 'Snow squalls', thunder: 'Thunder' },
@@ -476,7 +474,7 @@ const WORDS = {
     unknown: 'Unknown command. Try <b>help</b>', on: 'Time-lapse on. Watch the sun.', off: 'Back to real time.', sudo: 'Nice try. The cats have root.',
   },
   fr: {
-    clock: 'fr-CA', place: 'dans les Laurentides', quiet: 'Un moment calme', lapse: 'Toute une journée', lapseButton: 'Accéléré',
+    clock: 'fr-CA', place: 'à Montréal', lat: 45.50, lon: -73.57, tz: 'America/Toronto', quiet: 'Un moment calme', lapse: 'Toute une journée', lapseButton: 'Accéléré',
     compass: ['N','NE','E','SE','S','SO','O','NO'],
     wind: ['Air calme', 'Légère brise', 'Brise', 'Vent fort'],
     sky: { clear: 'Ciel dégagé', few: 'Quelques nuages', grey: 'Ciel gris', fog: 'Brouillard sur le lac', drizzle: 'Bruine', rain: 'Pluie', snow: 'Neige', showers: 'Averses', squalls: 'Bourrasques de neige', thunder: 'Orage' },
@@ -485,7 +483,7 @@ const WORDS = {
     unknown: 'Commande inconnue. Essayez <b>aide</b>', on: 'Accéléré en marche. Regardez le soleil.', off: 'Retour au temps réel.', sudo: 'Bien essayé. Les chats sont administrateurs.',
   },
   es: {
-    clock: 'es-MX', place: 'en los Laurentides', quiet: 'Un momento tranquilo', lapse: 'Un día entero', lapseButton: 'Cámara rápida',
+    clock: 'es-MX', place: 'en la Ciudad de México', lat: 19.43, lon: -99.13, tz: 'America/Mexico_City', quiet: 'Un momento tranquilo', lapse: 'Un día entero', lapseButton: 'Cámara rápida',
     compass: ['N','NE','E','SE','S','SO','O','NO'],
     wind: ['Aire en calma', 'Brisa ligera', 'Brisa', 'Viento fuerte'],
     sky: { clear: 'Cielo despejado', few: 'Algunas nubes', grey: 'Cielo gris', fog: 'Niebla en el lago', drizzle: 'Llovizna', rain: 'Lluvia', snow: 'Nieve', showers: 'Chubascos', squalls: 'Ráfagas de nieve', thunder: 'Truenos' },
@@ -508,7 +506,7 @@ function setLang(l) {
 langButtons.forEach(b => b.addEventListener('click', () => {
   setLang(b.dataset.l);
   try { localStorage.setItem('lang', b.dataset.l); } catch (e) {}
-  updateCard(); measureText(); if (!rafId) render(true);
+  updateCard(); fetchWeather(); measureText(); if (!rafId) render(true);
 }));
 
 /* ===== Real weather, refreshed every 15 minutes ===== */
@@ -523,7 +521,8 @@ const falling = c => c == null ? 'none' : (c >= 71 && c <= 77) || c === 85 || c 
 
 async function fetchWeather() {
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m`);
+    const w = words();
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m`);
     if (!r.ok) throw 0;
     const now = (await r.json()).current;
     Object.assign(live, { ok: true, code: now.weather_code, temp: Math.round(now.temperature_2m), wind: Math.round(now.wind_speed_10m), windDir: now.wind_direction_10m });
@@ -532,7 +531,7 @@ async function fetchWeather() {
 }
 function updateCard() {
   const w = words(), { date } = skyClock(lapse ? lapseMin : 0);
-  const time = new Intl.DateTimeFormat(w.clock, { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' }).format(date);
+  const time = new Intl.DateTimeFormat(w.clock, { timeZone: w.tz, hour: 'numeric', minute: '2-digit' }).format(date);
   const lead = lapse ? w.lapse : !live.ok ? w.quiet : live.code <= 3 ? windWord(live.wind) : skyWord(live.code);
   $('liveTitle').textContent = `${lead} ${w.place}`;
   $('liveSub').textContent = live.ok && !lapse ? `${time} · ${live.temp}°C · ${live.wind} km/h ${w.compass[Math.round((live.windDir % 360) / 45) % 8]}` : time;
